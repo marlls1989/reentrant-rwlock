@@ -1,0 +1,25 @@
+[package]
+name = "reentrant-rwlock"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Marcos Sartori <marcos.sartori@newcastle.ac.uk>"]
+description = "A reentrant reader-writer lock built from atomics and futexes, with a std-compatible API."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/marlls1989/reentrant-rwlock"
+documentation = "https://docs.rs/reentrant-rwlock"
+readme = "README.md"
+keywords = ["rwlock", "reentrant", "recursive", "concurrency", "lock"]
+categories = ["concurrency"]
+
+[target.'cfg(all(not(loom), not(shuttle)))'.dependencies]
+atomic-wait = "1.1"
+
+[target.'cfg(loom)'.dev-dependencies]
+loom = "0.7"
+
+[target.'cfg(shuttle)'.dev-dependencies]
+shuttle = "0.8"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(loom)', 'cfg(shuttle)'] }
